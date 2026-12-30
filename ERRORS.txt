@@ -1,0 +1,52 @@
+----
+++ curl -fsSL https://meta.fabricmc.net/v2/versions/yarn/1.21.1
+++ jq -r '.[0].version'
++ YARN=1.21.1+build.3
+++ curl -fsSL https://meta.fabricmc.net/v2/versions/loader
+++ jq -r '[.[]|select(.stable)][0].version'
++ LOADER=0.20.1
++ curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml -o fapi.xml
+++ grep -oP '(?<=<version>)[^<]*\+1\.21\.1(?=</version>)' fapi.xml
+++ tail -1
++ FAPI=0.116.19+1.21.1
++ curl -fsSL -G https://api.modrinth.com/v2/project/modmenu/version --data-urlencode 'loaders=["fabric"]' --data-urlencode 'game_versions=["1.21.1"]' -o modmenu.json
+++ jq -r '.[0].version_number' modmenu.json
++ MODMENU=11.0.5
++ gradle build --stacktrace -Pmc=1.21.1 -Pyarn=1.21.1+build.3 -Ploader=0.20.1 -Pfapi=0.116.19+1.21.1 -Pmodmenu=11.0.5
+
+Welcome to Gradle 9.2.1!
+
+Here are the highlights of this release:
+ - Windows ARM support
+ - Improved publishing APIs
+ - Better guidance for dependency verification failures
+
+For more details see https://docs.gradle.org/9.2.1/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.14.10
+
+duplicate input class net/fabricmc/fabric/mixin/tag/package-info, from /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-convention-tags-v2/2.12.0+c3656daa19/164fe01e6867332061725744e5ff97637e376252/fabric-convention-tags-v2-2.12.0+c3656daa19.jar and /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-tag-api-v1/1.3.1+1eb36c0719/1bf87cb97360251988e24a68907157a5c5f6636e/fabric-tag-api-v1-1.3.1+1eb36c0719.jar
+
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :remapJar
+> Task :remapSourcesJar SKIPPED
+> Task :assemble
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798609914931.json
+
+BUILD SUCCESSFUL in 1m 17s
+5 actionable tasks: 5 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html
